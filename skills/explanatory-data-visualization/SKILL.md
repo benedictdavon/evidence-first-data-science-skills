@@ -1,6 +1,6 @@
 ---
 name: explanatory-data-visualization
-description: Use this skill only when analysis already supports a defensible finding and the goal is to communicate it in a presentation, stakeholder update, executive summary, one-pager, report, dashboard, or standalone figure. Build a clear primary argument while preserving contradictory evidence, denominators, uncertainty, scope, and accessibility. Use takeaway or action wording only when supported. Do not use it to discover a finding or to make an unverified claim look persuasive.
+description: Use this skill when analysis supports a defensible finding and the goal is to communicate it in a presentation, stakeholder update, executive summary, one-pager, report, dashboard, or standalone figure. Also use its truthfulness gate defensively when a user asks to package a claimed finding but contradictory evidence, denominator changes, baseline selection, uncertainty, or causal wording may invalidate the message. Build a clear primary argument while preserving scope and accessibility. Do not use it to discover a finding or to make an unverified claim look persuasive.
 ---
 
 # Explanatory Data Visualization
@@ -29,7 +29,9 @@ Decision/understanding supported:
 
 If the finding remains uncertain, return to analytical visualization. If the requested takeaway requires hiding a material group, changing the denominator, shopping for a favorable baseline/window, suppressing uncertainty, or implying unsupported causality, rewrite the claim or decline that emphasis.
 
-## 2. One figure, one primary argument
+Treat evidence as **material** when it changes the claim's direction, decision-relevant magnitude, scope, uncertainty, or resulting action.
+
+## 2. One explanatory figure, one primary argument
 
 Write:
 
@@ -47,6 +49,8 @@ Medium: slide | standalone figure | one-pager/report | dashboard/export
 Read [the communication brief](references/communication-brief.md).
 
 If two findings require different comparisons, prefer two figures. “One primary argument” does not permit removing evidence that materially limits that argument.
+
+This rule applies per explanatory figure or communication unit. A monitoring dashboard may support several coordinated questions and should not be forced into one narrative.
 
 ## 3. Title hierarchy depends on medium
 
@@ -146,7 +150,7 @@ Run the [truthfulness gate](references/truthfulness.md).
 ### Dashboard or exported dashboard view
 
 - preserve filter, date, denominator, and refresh context;
-- use descriptive view titles unless a supported alert or status warrants a takeaway;
+- use descriptive view titles unless a current, validated alert/status with a defined threshold and comparator warrants a takeaway;
 - ensure an exported static view remains interpretable without hover or interaction;
 - do not force every coordinated view into one slide-like narrative.
 
@@ -172,7 +176,7 @@ When converting an analytical chart:
 1. preserve evidence;
 2. state the supported takeaway;
 3. identify what is de-emphasized/removed;
-4. produce runnable code;
+4. produce runnable code when implementation is requested and the medium supports it;
 5. render and inspect when possible;
 6. retain caveats needed for accuracy.
 

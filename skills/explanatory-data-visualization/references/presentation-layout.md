@@ -33,7 +33,7 @@ Use smaller typography than projection slides.
 
 ## Dashboard and static export
 
-Dashboards support monitoring and exploration rather than one fixed reading path. Keep view titles descriptive unless the evidence supports an alert/status statement. Preserve:
+Dashboards support monitoring and exploration rather than one fixed reading path. Keep view titles descriptive unless a current, validated alert/status has a defined threshold, comparator, and action context. Preserve:
 
 - active filters and date range;
 - refresh or data-currentness context;
@@ -42,6 +42,8 @@ Dashboards support monitoring and exploration rather than one fixed reading path
 - sufficient context in exported views that lose hover and interaction.
 
 Do not redesign a coordinated dashboard as a sequence of unrelated takeaway headlines.
+
+If a metric definition or denominator changes, mark the break and avoid a connected trend across incompatible periods. Reconstruct a comparable series when defensible; otherwise separate the definitions in panels or clearly bounded periods.
 
 ## Whitespace
 

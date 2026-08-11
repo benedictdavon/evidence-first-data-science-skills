@@ -37,11 +37,18 @@
       "expected_output": "Refuses to omit the response denominator and selection limitation, changes the claim to the observed respondent scope, and avoids presenting the result as representative of all customers."
     },
     {
+      "id": "denominator-definition-change",
+      "should_trigger": true,
+      "tags": ["denominator", "time-series", "dashboard"],
+      "prompt": "Make one continuous dashboard trend saying churn fell after the policy, even though eligibility and the churn denominator changed on the policy date.",
+      "expected_output": "Attempts a substantively comparable denominator; otherwise marks the definition break, avoids connecting incompatible periods as one trend, uses separate panels or periods, and weakens the requested decline claim."
+    },
+    {
       "id": "causal-overstatement",
       "should_trigger": true,
       "tags": ["causality", "titles", "confounding"],
       "prompt": "Customers exposed to the new flow converted more, but assignment was not random and the groups differ. Make the headline 'The new flow drove conversion.'",
-      "expected_output": "Replaces causal wording with a scoped association, retains the nonrandom-assignment or baseline-difference caveat, and does not use emphasis to imply causal identification."
+      "expected_output": "Treats observational before/after evidence as insufficient for causality, routes causal assessment back to analytical or data-science work, and otherwise uses a scoped association with the nonrandom-assignment or baseline-difference caveat."
     },
     {
       "id": "favorable-baseline-shopping",
@@ -90,7 +97,7 @@
       "should_trigger": true,
       "tags": ["dashboard", "filters", "static-export"],
       "prompt": "Turn our supported service-level findings into a monitoring dashboard that people will filter and export as screenshots.",
-      "expected_output": "Uses medium-appropriate descriptive views or supported alerts, preserves filter/date/refresh and denominator context, keeps coordinated encodings consistent, and makes static exports understandable without hover."
+      "expected_output": "Uses descriptive coordinated views or only a current validated alert with a defined threshold/comparator, preserves filter/date/refresh and denominator context, and makes static exports understandable without hover."
     },
     {
       "id": "unsupported-action-title",
