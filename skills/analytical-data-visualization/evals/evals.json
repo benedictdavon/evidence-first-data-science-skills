@@ -1,0 +1,25 @@
+{
+  "skill_name": "analytical-data-visualization",
+  "evals": [
+    {
+      "id": "small-multiples",
+      "prompt": "I have five nights \u00d7 three CSI summary metrics. Make a clean technical figure; the current 5x3 subplot grid has repeated axis labels and unreadable timestamps.",
+      "expected_output": "Uses deliberate small-multiple layout, shared labels/scales where appropriate, reduced timestamp repetition, restrained title/grid, and requires rendered-image QA."
+    },
+    {
+      "id": "reference-plot",
+      "prompt": "Plot each deployment's CSI dB difference from a D40 reference for my experiment notebook.",
+      "expected_output": "Chooses a deviation/reference-oriented analytical chart, descriptive title, clear 0 dB reference, restrained color, and avoids turning the conclusion into a giant headline."
+    },
+    {
+      "id": "model-diagnostics",
+      "prompt": "Show model performance across sessions, not just the pooled accuracy.",
+      "expected_output": "Uses group/session-aware diagnostic visualization, preserves sample/uncertainty context where relevant, and favors comparability over decorative styling."
+    },
+    {
+      "id": "should-route-away",
+      "prompt": "The analysis is final. I need one slide for executives showing that D42 almost always crosses the D40 threshold.",
+      "expected_output": "Recognizes that the finding is established and the purpose is communication, so explanatory-data-visualization is the better skill."
+    }
+  ]
+}

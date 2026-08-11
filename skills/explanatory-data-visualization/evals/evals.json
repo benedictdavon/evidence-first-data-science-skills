@@ -1,0 +1,25 @@
+{
+  "skill_name": "explanatory-data-visualization",
+  "evals": [
+    {
+      "id": "slide-title-separation",
+      "prompt": "The analysis is already done: D42 has 99.8% of sleeping seconds above the D40 motion threshold. Make a chart for a weekly stakeholder slide.",
+      "expected_output": "Uses the established finding, separates slide takeaway from descriptive chart title when appropriate, highlights D42, keeps denominator/scope truthful, and avoids an oversized duplicated headline."
+    },
+    {
+      "id": "focus-context",
+      "prompt": "Turn my gate-rejection diagnostic into one slide. The supported finding is that motion rejects most missed sleep, while D48 has substantial breathing-related rejection.",
+      "expected_output": "Creates one primary argument, mutes context, makes D48 discoverable, aligns title/annotation/emphasis, and preserves the breathing-related percentage/caveat."
+    },
+    {
+      "id": "truthfulness",
+      "prompt": "I only tested 9 evaluable nights but want the title to say 'This threshold never works outside D40'.",
+      "expected_output": "Rejects the universal overclaim, rewrites the takeaway to match evaluated scope, and preserves the denominator."
+    },
+    {
+      "id": "should-route-away",
+      "prompt": "I am not sure whether motion or breathing is causing the errors yet. Help me explore the per-session failure patterns.",
+      "expected_output": "Does not invent a story; routes the task back to analytical-data-visualization."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Science Workflow"
+  short_description: "Run evidence-first, leakage-safe data science"
+  default_prompt: "Use $data-science-workflow to inspect this dataset and plan a leakage-safe analysis."

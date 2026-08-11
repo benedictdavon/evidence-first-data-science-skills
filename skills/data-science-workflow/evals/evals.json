@@ -1,0 +1,25 @@
+{
+  "skill_name": "data-science-workflow",
+  "evals": [
+    {
+      "id": "structure-first",
+      "prompt": "I loaded a CSV of sleep sensing windows. Can you start EDA and tell me what to do before modeling?",
+      "expected_output": "Begins with framing, shape/dtypes/nulls/duplicates/time/group sanity, explicitly avoids raw-data mutation, and does not jump straight to plots or modeling."
+    },
+    {
+      "id": "group-leakage",
+      "prompt": "I have overlapping 5-minute windows from 20 nightly recordings and want train/val/test. Should I randomly split rows?",
+      "expected_output": "Rejects row-random splitting until dependence is ruled out, identifies recording/session grouping, recommends a group/time-aware split tied to deployment."
+    },
+    {
+      "id": "visual-routing",
+      "prompt": "My experiment is done. First I need diagnostic figures for myself, then one figure for tomorrow's management slide.",
+      "expected_output": "Routes diagnostics to analytical-data-visualization and only converts the established finding to explanatory-data-visualization for the slide."
+    },
+    {
+      "id": "should-not-overreach",
+      "prompt": "Just rewrite this short email to my manager.",
+      "expected_output": "The data-science workflow should not be applied; the task is unrelated."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analytical Data Visualization"
+  short_description: "Build rigorous charts for analysis and diagnosis"
+  default_prompt: "Use $analytical-data-visualization to design and visually validate this analytical chart."

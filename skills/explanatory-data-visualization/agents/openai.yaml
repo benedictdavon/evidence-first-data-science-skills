@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explanatory Data Visualization"
+  short_description: "Communicate supported findings with clear charts"
+  default_prompt: "Use $explanatory-data-visualization to turn this supported finding into a clear audience-ready chart."
