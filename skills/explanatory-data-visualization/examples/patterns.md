@@ -1,39 +1,33 @@
 # Explanatory patterns
 
-## Threshold transfer
+## Supported device comparison
 
-Evidence:
-D42 has 99.8% of labeled sleeping seconds above the D40 motion threshold.
+Evidence: device B failed in 6.2% of 4,800 attempts versus a 3.0% fleet average, with the same denominator definition and adequate support across tested sites.
 
-Standalone:
-`D42 sleeping data almost entirely exceeds the D40 motion threshold`
+Slide title: `Device B's failure rate is twice the fleet average`
 
-Slide:
-- slide title: `The D40 motion threshold does not transfer to D42`
-- chart title: `Sleeping seconds above the D40 motion threshold`
+Chart title: `Failure rate by device model`
 
-Highlight D42; keep other sessions contextual.
+Highlight device B, retain the fleet comparator, and show counts or denominators needed to interpret the rate.
 
-## Relative CSI
+## Small-sample regional exception
 
-Analytical source:
-`Raw CSI level relative to D40`
+Evidence: the overall outcome improved, but the north region did not; the north estimate is imprecise with `n=18`.
 
-Slide title:
-`Japan deployments are 1–5 dB below the D40 CSI reference`
+Use a qualified takeaway such as `Most regions improved; the north result remains uncertain`. Keep the north region visible and place its support/uncertainty near the mark. Do not remove it to preserve a universal headline.
 
-Keep `0 dB` and any valid reference range visible. Do not let the headline consume the chart area.
+## Normalized share with unequal volume
 
-## Gate rejection
+Evidence: product A has the largest percentage share, while product B contributes more absolute cases because its total volume is much larger.
 
-If evidence supports motion dominance with a D48 exception:
+Show both the normalized composition and decision-relevant counts, or change the takeaway to the quantity that actually drives the decision. Do not claim “largest impact” from percentage share alone.
 
-Slide title:
-`Motion explains most missed sleep; D48 fails differently`
+## Association without causal identification
 
-Then:
-- mute contextual categories;
-- make D48 discoverable;
-- annotate: `44% rejected by breathing, alone or with motion`.
+Evidence: customers exposed to the new flow have higher conversion, but assignment was not randomized and groups differ at baseline.
 
-Do not make every category equally saturated when the argument is specifically about one failure mechanism.
+Use `Conversion is higher among customers exposed to the new flow`, not `The new flow increased conversion`. Retain the confounding caveat near the takeaway.
+
+## When no chart is needed
+
+If the supported communication is one exact value with one qualifier, use a sentence or compact table instead of adding a decorative chart.

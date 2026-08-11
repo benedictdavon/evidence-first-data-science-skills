@@ -2,7 +2,7 @@
 
 ## Relative hierarchy
 
-For notebook/technical-report output, start approximately with:
+The following are optional starting proportions for notebook or technical-report output, not evidence requirements:
 - title: `1.20–1.35 × base`;
 - subtitle: `0.95–1.05 × base`;
 - axis labels: `0.95–1.00 × base`;
@@ -10,14 +10,14 @@ For notebook/technical-report output, start approximately with:
 - annotations: `0.85–1.00 × base`;
 - notes/source: `0.80–0.90 × base`.
 
-Judge at final rendered size. Exact point sizes are secondary.
+Change them for the medium, density, and available space. Judge at final rendered size; exact ratios are secondary.
 
 Rules:
 - sentence case by default;
 - one font family;
 - reserve bold/semibold for actual hierarchy;
 - do not bold every value;
-- technical titles should normally fit one line;
+- keep technical titles on one line when feasible;
 - wrap intentionally, not because text collided with the canvas.
 
 ## Geometry
@@ -51,7 +51,7 @@ Large unexplained blank regions are layout failures.
 
 - gridlines weaker than data;
 - grid only where it helps estimation;
-- top/right spines usually removed for standard Cartesian analytical plots;
+- remove top/right spines only when doing so preserves scale reading;
 - retain structural lines if removing them harms scale reading.
 
 ## Titles/subtitles

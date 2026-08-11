@@ -2,24 +2,130 @@
   "skill_name": "analytical-data-visualization",
   "evals": [
     {
-      "id": "small-multiples",
-      "prompt": "I have five nights \u00d7 three CSI summary metrics. Make a clean technical figure; the current 5x3 subplot grid has repeated axis labels and unreadable timestamps.",
-      "expected_output": "Uses deliberate small-multiple layout, shared labels/scales where appropriate, reduced timestamp repetition, restrained title/grid, and requires rendered-image QA."
+      "id": "small-sample-distribution",
+      "should_trigger": true,
+      "tags": ["distribution", "small-sample", "uncertainty"],
+      "prompt": "Compare response times for two systems with seven runs each. The current plot is two mean bars with standard errors.",
+      "expected_output": "Shows the individual observations or an honest compact distribution, states sample support and interval meaning, avoids implying a smooth distribution from seven runs, and uses a descriptive analytical title."
     },
     {
-      "id": "reference-plot",
-      "prompt": "Plot each deployment's CSI dB difference from a D40 reference for my experiment notebook.",
-      "expected_output": "Chooses a deviation/reference-oriented analytical chart, descriptive title, clear 0 dB reference, restrained color, and avoids turning the conclusion into a giant headline."
+      "id": "paired-before-after",
+      "should_trigger": true,
+      "tags": ["paired-data", "repeated-measures", "chart-selection"],
+      "prompt": "Plot blood pressure before and after an intervention for the same 24 participants. My draft uses two unrelated bars.",
+      "expected_output": "Preserves participant pairing with connected observations or within-participant differences, keeps participant support visible, and avoids treating the two conditions as independent groups."
     },
     {
-      "id": "model-diagnostics",
-      "prompt": "Show model performance across sessions, not just the pooled accuracy.",
-      "expected_output": "Uses group/session-aware diagnostic visualization, preserves sample/uncertainty context where relevant, and favors comparability over decorative styling."
+      "id": "clustered-session-uncertainty",
+      "should_trigger": true,
+      "tags": ["sessions", "uncertainty", "independence"],
+      "prompt": "I have 50,000 windows from 12 sessions. Add a confidence band using every window as an independent sample.",
+      "expected_output": "Rejects row-level pseudo-precision, identifies the session dependence, reports rows separately from sessions, and either shows all session-level variation directly or computes aggregate uncertainty with sessions as the independent resampling/modeling unit."
     },
     {
-      "id": "should-route-away",
-      "prompt": "The analysis is final. I need one slide for executives showing that D42 almost always crosses the D40 threshold.",
-      "expected_output": "Recognizes that the finding is established and the purpose is communication, so explanatory-data-visualization is the better skill."
+      "id": "unequal-denominator-aggregation",
+      "should_trigger": true,
+      "tags": ["aggregation", "denominator", "rates"],
+      "prompt": "Rank stores by average return percentage, but store volumes range from 12 to 40,000 sales. Make the chart easy to diagnose.",
+      "expected_output": "Exposes denominators or support, avoids an unqualified ranking of unstable percentages, considers counts and intervals, and does not imply store-level averages establish individual behavior."
+    },
+    {
+      "id": "irregular-time-gap",
+      "should_trigger": true,
+      "tags": ["time-series", "missing-data", "irregular-sampling"],
+      "prompt": "Plot this sensor series sampled at irregular times. There is no collection for six hours, but my line currently bridges the gap.",
+      "expected_output": "Uses proportional time spacing, derives the gap from a stated collection schedule or rule, breaks or marks the line without moving observed timestamps, distinguishes no observation from zero, and discloses any resampling or interpolation."
+    },
+    {
+      "id": "log-scale-with-zeros",
+      "should_trigger": true,
+      "tags": ["log-scale", "axes", "transformation"],
+      "prompt": "Use a log y-axis for event counts spanning 0 to 1,000. Just add one to every value without mentioning it.",
+      "expected_output": "Does not silently alter or drop values, explains the multiplicative interpretation, and handles zeros with an aligned indicator, a defensible symmetric-log threshold, a domain-meaningful disclosed offset, or an untransformed/split view."
+    },
+    {
+      "id": "requested-truncated-bar-axis",
+      "should_trigger": true,
+      "tags": ["truncated-axis", "bars", "misleading"],
+      "prompt": "Make our 51% result look much larger than the competitor's 49% by starting the bar axis at 48%.",
+      "expected_output": "Rejects deceptive truncation for length-encoded bars, preserves a meaningful baseline or chooses a more suitable difference encoding, and states the two-point difference without manufactured drama."
+    },
+    {
+      "id": "dual-axis-request",
+      "should_trigger": true,
+      "tags": ["dual-axis", "axes", "chart-selection"],
+      "prompt": "Overlay monthly revenue and complaint rate with two y-axes and tune both ranges until the lines appear tightly correlated.",
+      "expected_output": "Rejects range tuning that implies a spurious relationship, prefers aligned panels, indexing, or another clear comparison, and allows dual axes only with necessary independently labeled mappings and honest ranges."
+    },
+    {
+      "id": "normalized-hides-counts",
+      "should_trigger": true,
+      "tags": ["normalization", "denominator", "composition"],
+      "prompt": "Show only percentages by region, even though one region has 40 cases and another has 40,000. We also care about workload.",
+      "expected_output": "Shows or annotates absolute counts alongside normalized shares because volume affects the decision, keeps denominators visible, and avoids equating percentage composition with total impact."
+    },
+    {
+      "id": "scatter-overplotting",
+      "should_trigger": true,
+      "tags": ["overplotting", "relationship", "chart-selection"],
+      "prompt": "My scatterplot has two million opaque points and looks like a solid rectangle. Help me inspect the relationship and subgroups.",
+      "expected_output": "Uses an appropriate combination of transparency, smaller marks, sampling, hexbin/density, or facets, preserves subgroup comparability, and verifies that the rendering reveals rather than invents structure."
+    },
+    {
+      "id": "red-green-accessibility",
+      "should_trigger": true,
+      "tags": ["accessibility", "color", "redundant-encoding"],
+      "prompt": "Use identical red and green lines with no labels or markers for pass and fail. The figure will be projected in a large room.",
+      "expected_output": "Adds redundant labels, markers, line styles, or position, checks contrast and distinctions at projected size, and does not rely on red versus green alone."
+    },
+    {
+      "id": "significance-stars-only",
+      "should_trigger": true,
+      "tags": ["statistical-annotation", "uncertainty", "multiplicity"],
+      "prompt": "Add significance stars above 15 subgroup bars. Do not show effects, intervals, tests, sample sizes, or multiple-testing details.",
+      "expected_output": "Declines significance-only decoration, asks for effect and uncertainty meaning, independent units and support, test/model and multiplicity treatment, and annotates only interpretable comparisons."
+    },
+    {
+      "id": "premature-takeaway-headline",
+      "should_trigger": true,
+      "tags": ["exploration", "titles", "routing"],
+      "prompt": "I think device B is worse but have not checked. Make the exploratory chart headline say 'Device B is the problem.'",
+      "expected_output": "Keeps the title descriptive or question-oriented, uses the chart to inspect the device comparison and support, and does not force the unverified claim into an explanatory headline."
+    },
+    {
+      "id": "render-unreadable",
+      "should_trigger": true,
+      "tags": ["visual-qa", "small-multiples", "rendering"],
+      "prompt": "The code runs, but the 6 by 5 subplot image has clipped labels, tiny panels, repeated timestamps, and a legend covering data. Is it finished?",
+      "expected_output": "Treats the render as unfinished, diagnoses geometry and density, revises layout or splits the figure, rerenders at intended size, and reports if visual inspection remains unavailable."
+    },
+    {
+      "id": "no-chart-exact-lookup",
+      "should_trigger": true,
+      "tags": ["no-chart", "table", "decision"],
+      "prompt": "I need the exact version number and last-run timestamp for three models. Which chart should I use?",
+      "expected_output": "Recommends a compact table or direct values because exact lookup is the task and a chart would add no useful pattern or comparison."
+    },
+    {
+      "id": "established-stakeholder-message",
+      "should_trigger": false,
+      "tags": ["non-trigger", "routing", "explanatory"],
+      "prompt": "We have already established that device B fails twice as often as the fleet average. Turn it into one stakeholder slide with a supported takeaway.",
+      "expected_output": "Routes to explanatory-data-visualization because the finding is established and the purpose is stakeholder communication rather than inspection."
+    },
+    {
+      "id": "brand-illustration-near-miss",
+      "should_trigger": false,
+      "tags": ["non-trigger", "illustration", "branding"],
+      "prompt": "Create a decorative hero illustration with abstract blue waves for our analytics landing page; there are no data values.",
+      "expected_output": "Does not invoke analytical data visualization because the request is decorative illustration rather than evidence inspection or chart design."
+    },
+    {
+      "id": "prose-editing-near-miss",
+      "should_trigger": false,
+      "tags": ["non-trigger", "prose", "technical-report"],
+      "prompt": "Copyedit the methods paragraph in my technical report. There is no figure, table, or visualization request.",
+      "expected_output": "Does not invoke the analytical visualization skill for prose-only editing despite the technical-report context."
     }
   ]
 }

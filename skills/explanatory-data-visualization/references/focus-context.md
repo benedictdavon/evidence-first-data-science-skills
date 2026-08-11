@@ -26,10 +26,12 @@ The evidence supporting the takeaway:
 
 Title, visual emphasis, and annotation must point to the same evidence.
 
-If the title says D48 is the exception:
-- D48 must be discoverable immediately;
+If the title says one region is the exception:
+- that region must be discoverable immediately;
 - unrelated bars should not be equally saturated;
 - annotation should explain the difference.
+
+Do not mute a contradictory case so strongly that readers cannot see it. Context may be visually subordinate; material counterevidence may not be erased.
 
 Color is not the only focus mechanism. Also use:
 - ordering;
@@ -39,3 +41,5 @@ Color is not the only focus mechanism. Also use:
 - marker size;
 - direct labels;
 - reference bands.
+
+Pair essential color distinctions with labels, position, markers, line styles, or patterns.

@@ -1,6 +1,6 @@
 # Evidence-First Data Science Skills
 
-This repository contains three Agent Skills for data analysis and visualization. The skills separate methodological work from chart design and presentation, so exploratory findings are not presented as conclusions before they have been tested.
+This repository contains three Agent Skills for evidence-first data analysis and visualization. The skills separate methodological work from chart design and presentation, so exploratory findings are not presented as conclusions before they have been tested.
 
 The skills follow the open [Agent Skills specification](https://agentskills.io/specification) and can be installed independently.
 
@@ -15,8 +15,9 @@ The skills follow the open [Agent Skills specification](https://agentskills.io/s
 ## Workflow
 
 ```text
-structure → evaluation safety → statistics → analytical visualization
-          → modeling and diagnostics → explanatory communication
+question → provenance and quality → evaluation boundary → evidence
+         → analytical visualization → modeling and diagnostics
+         → robustness → explanatory communication
 ```
 
 Use `analytical-data-visualization` when a chart is part of the analysis. Use `explanatory-data-visualization` when the analysis is complete and the chart is intended to communicate a supported conclusion.
@@ -101,10 +102,11 @@ If the `skills` CLI is unavailable, copy the required directory under `skills/` 
 Run the repository checks with:
 
 ```bash
+python3 -m pip install pyyaml
 python3 validate_bundle.py
 ```
 
-The validator checks frontmatter, directory names, supporting-file links, eval fixtures, OpenAI metadata, repository hygiene, and the optional Matplotlib styles. Continuous integration also checks that the `skills` CLI discovers all three skills.
+The validator parses all YAML, checks frontmatter, directory names, repository-relative Markdown links, eval structure and coverage, OpenAI metadata, and repository hygiene. If Matplotlib is installed, it also exercises the optional styles and helpers; otherwise that check is skipped. Continuous integration installs Matplotlib and checks that the `skills` CLI discovers all three skills.
 
 ## Optional Matplotlib helpers
 

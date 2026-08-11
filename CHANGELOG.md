@@ -3,6 +3,12 @@
 ## Unreleased
 
 - Removed the custom installer in favor of the standard `skills` CLI and documented manual copying as the fallback.
+- Reworked the data-science workflow around provenance, evaluation boundaries, decision-relevant metrics, uncertainty, and robustness checks.
+- Qualified context-dependent guidance for nested resampling, imbalanced metrics, sample size, outliers, chart axes, and explanatory titles.
+- Expanded analytical and explanatory visualization safeguards for dependence, aggregation, normalization, accessibility, and claim integrity.
+- Expanded all trigger suites with positive, boundary, routing, and negative cases.
+- Strengthened validation for YAML structure, Markdown links, eval coverage, metadata, and optional Matplotlib checks.
+- Replaced the bibliography with a source-to-guideline evidence map and updated current portability guidance.
 
 ## 1.0.0
 

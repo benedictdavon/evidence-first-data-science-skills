@@ -1,68 +1,96 @@
 # Notebook cell patterns
 
-Use as patterns, not fixed variable names.
+Use these as compact patterns, not fixed variable names or a mandatory inspection order.
 
-## Structure
+## Input identity and working copy
+
+```python
+from pathlib import Path
+import hashlib
+
+source_path = Path("data/input.csv")
+source_sha256 = hashlib.sha256(source_path.read_bytes()).hexdigest()
+provenance = {
+    "source": str(source_path),
+    "sha256": source_sha256,
+    "scope": "document rows/time range here",
+}
+df_raw = pd.read_csv(source_path)
+df_work = df_raw.copy(deep=True)
+```
+
+For very large, remote, query-backed, or streaming inputs, record a stable snapshot/query/version instead of hashing or loading everything into memory.
+
+## Structure, schema, and units
 
 ```python
 print("shape:", df_raw.shape)
 display(df_raw.head())
 display(df_raw.sample(min(5, len(df_raw)), random_state=42))
-display(df_raw.dtypes.rename("dtype").to_frame())
-df_raw.info(memory_usage="deep")
+schema = pd.DataFrame({
+    "dtype": df_raw.dtypes.astype(str),
+    "non_null_n": df_raw.notna().sum(),
+    "nunique": df_raw.nunique(dropna=False),
+})
+display(schema)
+expected_units = {
+    "temperature": "degC",
+    "duration": "s",
+}
 ```
 
-## Missingness, cardinality, duplicates
+Keep units in schema metadata, column names, or a nearby data dictionary. Do not infer units from values alone.
+
+## Missingness, cardinality, and duplicates
 
 ```python
-missing = pd.DataFrame({
+quality = pd.DataFrame({
     "missing_n": df_raw.isna().sum(),
     "missing_pct": df_raw.isna().mean().mul(100),
     "nunique": df_raw.nunique(dropna=False),
     "dtype": df_raw.dtypes.astype(str),
 }).sort_values(["missing_pct", "nunique"], ascending=[False, False])
-
-display(missing)
-print("duplicate rows:", df_raw.duplicated().sum())
+display(quality)
+print("duplicate rows:", int(df_raw.duplicated().sum()))
+print("duplicate keys:", int(df_raw.duplicated(key_cols).sum()))
 ```
 
-## Numeric summaries
+Repeat missingness and duplicate checks by relevant site, session, device, label, or period when pooled counts can hide collection differences.
+
+## Ranges and sentinel values
 
 ```python
-num_cols = df_work.select_dtypes(include="number").columns.tolist()
-display(df_work[num_cols].describe().T)
+numeric = df_work.select_dtypes(include="number")
+display(numeric.describe(percentiles=[0.01, 0.25, 0.5, 0.75, 0.99]).T)
+sentinels = {-999, -1}
+sentinel_counts = df_work.isin(sentinels).sum().sort_values(ascending=False)
+display(sentinel_counts[sentinel_counts.gt(0)].rename("sentinel_n").to_frame())
+```
 
-display(
-    df_work[num_cols]
-    .skew(numeric_only=True)
-    .rename("skew")
-    .sort_values(ascending=False)
-    .to_frame()
+Define impossible ranges from measurement knowledge. Treat skewness, normality tests, and generic outlier cutoffs as question-dependent diagnostics, not mandatory first steps.
+
+## Independent-unit support
+
+```python
+support = (
+    df_work.groupby(["site_id", "subject_id"], dropna=False)
+    .agg(rows=("target", "size"), events=("target", "sum"))
+    .reset_index()
 )
+display(support)
 ```
 
-## Key/group frequencies
-
-```python
-for col in key_cols:
-    print(f"\n{col}")
-    display(
-        df_work[col]
-        .value_counts(dropna=False, normalize=True)
-        .head(20)
-        .rename("share")
-        .to_frame()
-    )
-```
+Report both lower-level rows and the independent units used for evaluation or inference.
 
 ## Explicit write gate
 
 ```python
 WRITE_OUTPUTS = False
-
 if WRITE_OUTPUTS:
     output_dir.mkdir(parents=True, exist_ok=True)
     # write explicitly
 ```
 
-Do not hide filesystem/database writes inside helpers when the notebook should be read-only by default.
+Do not hide filesystem or database writes inside helpers when the notebook should be read-only by default.
+
+See the [research foundations](../../../RESEARCH_FOUNDATIONS.md#provenance-data-quality-and-reproducibility) for the evidence basis.

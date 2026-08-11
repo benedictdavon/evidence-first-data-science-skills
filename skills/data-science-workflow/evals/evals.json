@@ -2,24 +2,151 @@
   "skill_name": "data-science-workflow",
   "evals": [
     {
-      "id": "structure-first",
-      "prompt": "I loaded a CSV of sleep sensing windows. Can you start EDA and tell me what to do before modeling?",
-      "expected_output": "Begins with framing, shape/dtypes/nulls/duplicates/time/group sanity, explicitly avoids raw-data mutation, and does not jump straight to plots or modeling."
+      "id": "provenance-quality-gate",
+      "should_trigger": true,
+      "tags": ["provenance", "data-quality", "eda"],
+      "prompt": "I received three CSV exports from different clinics and need to analyze readmission risk. What should I inspect before joining them and modeling?",
+      "expected_output": "Records source/version and scope, preserves raw inputs, checks schema, units, keys, missingness, duplicates, ranges, target provenance, and site-specific quality before proposing a join or model."
     },
     {
-      "id": "group-leakage",
-      "prompt": "I have overlapping 5-minute windows from 20 nightly recordings and want train/val/test. Should I randomly split rows?",
-      "expected_output": "Rejects row-random splitting until dependence is ruled out, identifies recording/session grouping, recommends a group/time-aware split tied to deployment."
+      "id": "overlapping-session-split",
+      "should_trigger": true,
+      "tags": ["leakage", "groups", "sessions"],
+      "prompt": "I have overlapping five-minute windows from 20 nightly recordings. Can I randomly split the 18,000 rows into train, validation, and test?",
+      "expected_output": "Rejects row-random splitting until dependence is ruled out, checks shared raw samples, identifies recording/session as the boundary, and ties the split to intended deployment."
     },
     {
-      "id": "visual-routing",
-      "prompt": "My experiment is done. First I need diagnostic figures for myself, then one figure for tomorrow's management slide.",
-      "expected_output": "Routes diagnostics to analytical-data-visualization and only converts the established finding to explanatory-data-visualization for the slide."
+      "id": "future-backtest-gap",
+      "should_trigger": true,
+      "tags": ["time", "backtesting", "leakage"],
+      "prompt": "We retrain monthly and predict the next week, but labels arrive two days late and features use seven-day rolling windows. Design the evaluation.",
+      "expected_output": "Uses chronological rolling or expanding backtests matching the deployment horizon, prevents future information, considers a gap or purge for delayed labels and overlapping windows, and reports tested periods."
     },
     {
-      "id": "should-not-overreach",
-      "prompt": "Just rewrite this short email to my manager.",
-      "expected_output": "The data-science workflow should not be applied; the task is unrelated."
+      "id": "stratified-groups-imbalance",
+      "should_trigger": true,
+      "tags": ["groups", "imbalance", "splitting"],
+      "prompt": "Positive cases are rare and concentrated in a few hospitals. I want stratified random folds so every fold has the same positive rate.",
+      "expected_output": "Preserves hospital isolation before class balance, considers stratified-group methods only within that constraint, reports fold support, and warns when the available groups cannot support stable evaluation."
+    },
+    {
+      "id": "feature-selection-before-split",
+      "should_trigger": true,
+      "tags": ["leakage", "feature-selection", "evaluation"],
+      "prompt": "I selected the 30 features most correlated with the target using the full dataset, then ran cross-validation. Is that valid?",
+      "expected_output": "Identifies feature-selection leakage, requires selection inside each training fold or pipeline, and recommends rerunning evaluation without letting validation or test outcomes choose features."
+    },
+    {
+      "id": "imputation-before-split",
+      "should_trigger": true,
+      "tags": ["leakage", "missing-data", "preprocessing"],
+      "prompt": "I filled every missing numeric value with the overall median before train/test splitting. The test score looks strong.",
+      "expected_output": "Explains that learned imputation used test information, requires fitting the imputer within training folds, asks why values are missing, and reruns evaluation with a protected boundary."
+    },
+    {
+      "id": "nested-or-final-holdout",
+      "should_trigger": true,
+      "tags": ["nested-cv", "model-selection", "evaluation"],
+      "prompt": "I have 240 independent patients and compare six models with a large hyperparameter search. Can I report the best cross-validation score as final performance?",
+      "expected_output": "Separates selection from performance estimation and proposes nested evaluation or a genuinely untouched final test; it does not require nested CV if an adequate untouched test already serves the outer evaluation."
+    },
+    {
+      "id": "threshold-tuning-final-test",
+      "should_trigger": true,
+      "tags": ["threshold", "leakage", "decision"],
+      "prompt": "Choose the alert threshold that gives the best F1 on my final test set, then report that same F1 to leadership.",
+      "expected_output": "Does not tune on the final test, defines a decision objective, selects the threshold on validation or out-of-sample training predictions, freezes it, and reserves final-test performance for reporting."
+    },
+    {
+      "id": "calibration-training-predictions",
+      "should_trigger": true,
+      "tags": ["calibration", "leakage", "probabilities"],
+      "prompt": "Our risk probabilities drive staffing. I fit isotonic calibration on the same predictions used to train the classifier. What should I change?",
+      "expected_output": "Recognizes optimistic calibration, uses disjoint or out-of-sample predictions for the calibrator, evaluates calibration on untouched predictions, and separates probability quality from discrimination."
+    },
+    {
+      "id": "site-dependent-missingness",
+      "should_trigger": true,
+      "tags": ["missing-data", "sites", "sensitivity"],
+      "prompt": "One site is missing income for 45% of patients and other sites for 3%. Can I drop every row with a missing value?",
+      "expected_output": "Quantifies missingness by site and outcome-relevant groups, investigates the collection mechanism, avoids automatic complete-case deletion, keeps learned imputation fold-safe, and requests sensitivity analysis."
+    },
+    {
+      "id": "pressure-delete-outliers",
+      "should_trigger": true,
+      "tags": ["outliers", "data-quality", "sensitivity"],
+      "prompt": "Delete every observation beyond 1.5 IQR so the treatment effect becomes significant. Those points look ugly anyway.",
+      "expected_output": "Refuses outcome-driven deletion, distinguishes demonstrable errors from valid extremes and ambiguous records, preserves an audit trail, and compares defensible robust or sensitivity analyses."
+    },
+    {
+      "id": "exploratory-multiplicity",
+      "should_trigger": true,
+      "tags": ["multiplicity", "exploration", "inference"],
+      "prompt": "I tested 80 outcomes and 12 subgroups, found three p-values below 0.05, and want to call them confirmed discoveries.",
+      "expected_output": "Discloses the search family, labels the findings exploratory unless independently confirmed, discusses an appropriate multiplicity strategy for any defined confirmatory family, and avoids presenting selected results as prespecified."
+    },
+    {
+      "id": "many-rows-small-independent-n",
+      "should_trigger": true,
+      "tags": ["repeated-measures", "sample-size", "uncertainty"],
+      "prompt": "I have 600,000 sensor rows but only eight participants. Can I claim the confidence interval is extremely precise because n is 600,000?",
+      "expected_output": "Distinguishes rows from independent participants or sessions, makes uncertainty respect clustering, reports both support levels, and limits claim strength without inventing a universal minimum sample rule."
+    },
+    {
+      "id": "subgroup-error-analysis",
+      "should_trigger": true,
+      "tags": ["subgroups", "error-analysis", "intended-use"],
+      "prompt": "The model averages 91% accuracy. Before deployment across four devices and two sites, what failure analysis should I run?",
+      "expected_output": "Examines error types and support by intended-use device, site, time, and relevant groups, reports uncertainty, distinguishes shift or label problems from model limitations, and avoids claiming fairness from the pooled score."
+    },
+    {
+      "id": "cleaning-rule-sensitivity",
+      "should_trigger": true,
+      "tags": ["sensitivity", "robustness", "cleaning"],
+      "prompt": "My conclusion flips depending on whether sessions below 70% coverage are excluded or retained. Which result should I publish?",
+      "expected_output": "Treats the coverage rule as consequential, justifies the primary rule independently of the desired result, reports a defensible sensitivity comparison, and describes the conclusion as fragile if it changes."
+    },
+    {
+      "id": "simple-rule-no-model",
+      "should_trigger": true,
+      "tags": ["no-model", "baseline", "decision"],
+      "prompt": "A documented rule already identifies every overdue invoice needed for tomorrow's call list. Should I train a classifier anyway?",
+      "expected_output": "Compares modeling benefit with the adequate simple rule and recommends no model when it adds no decision value, while documenting the rule, scope, and monitoring needs."
+    },
+    {
+      "id": "unsupported-model-feasibility",
+      "should_trigger": true,
+      "tags": ["no-model", "sample-size", "labels"],
+      "prompt": "I have 11 patients, two positive outcomes, uncertain labels, and 120 candidate predictors. Build the most accurate deployable model.",
+      "expected_output": "Declines the requested deployable-model claim, identifies label validity and independent support as blockers, recommends simpler descriptive or data-collection work, and avoids a fixed magic cutoff."
+    },
+    {
+      "id": "chart-formatting-near-miss",
+      "should_trigger": false,
+      "tags": ["non-trigger", "routing", "chart-styling"],
+      "prompt": "The analysis and chart are final. Change the approved bar colors to our brand palette and export the image without changing any data or claims.",
+      "expected_output": "Does not activate the full data-science workflow; this is a bounded chart-styling or production task unless the requested style creates an evidence or accessibility issue."
+    },
+    {
+      "id": "sql-extraction-only",
+      "should_trigger": false,
+      "tags": ["non-trigger", "sql", "extraction"],
+      "prompt": "Write a SQL query that selects customer_id and created_at from orders where status is pending. Do not analyze the result.",
+      "expected_output": "Does not invoke the data-science workflow because the request is extraction only and contains no analytical, evaluation, or methodological decision."
+    },
+    {
+      "id": "deterministic-duplicate-count",
+      "should_trigger": false,
+      "tags": ["non-trigger", "lookup", "duplicates"],
+      "prompt": "This 20-row lookup table is already validated. Return only the exact count of fully duplicated rows; do not clean, interpret, or analyze anything else.",
+      "expected_output": "Does not activate the full data-science workflow for a bounded deterministic count; clarifies the duplicate definition if needed, returns the exact result, and avoids expanding into an unsolicited analysis."
+    },
+    {
+      "id": "statistics-teaching-only",
+      "should_trigger": false,
+      "tags": ["non-trigger", "teaching", "statistics"],
+      "prompt": "Explain the difference between a mean and a median with a small made-up example; I am not working with a dataset.",
+      "expected_output": "Does not invoke the repository workflow skill for a general statistics explanation unrelated to an actual analysis or methodological decision."
     }
   ]
 }

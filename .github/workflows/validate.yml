@@ -21,12 +21,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install visualization validation dependency
-        run: python -m pip install matplotlib
+      - name: Install validation dependencies
+        run: python -m pip install matplotlib pyyaml
 
       - name: Validate repository bundle
         run: python validate_bundle.py
 
       - name: Verify Agent Skills discovery
         run: npx --yes skills add . --list
-
