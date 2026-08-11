@@ -25,6 +25,9 @@ Required precision:
 Uncertainty / sample size:
 Intended output: notebook | technical report | paper/thesis
 Which comparison must be easiest to inspect:
+Representation: raw | aggregated | model-derived
+Expected sampling schedule / missingness meaning:
+Transform and interpretation:
 ```
 
 If chart choice is non-obvious, read [chart selection](references/chart-selection.md).
@@ -56,7 +59,7 @@ Before styling, verify:
 - independent-unit and lower-level sample counts are distinguished;
 - no hidden aggregation changing the question;
 - paired/repeated observations remain identifiable when pairing matters;
-- uncertainty shown when material;
+- uncertainty shown for aggregate or population claims when it affects interpretation; a complete raw display may instead expose the relevant variation directly;
 - sample/group imbalance disclosed when material;
 - temporal gaps not silently connected;
 - common scales across panels when magnitude comparison is intended;
@@ -85,6 +88,8 @@ Prefer short descriptive titles:
 - `Daily volume and missing collection periods`
 
 Use a descriptive or question-oriented title by default. Do not force an unverified conclusion into a prose headline; put interpretation in adjacent text or a caption unless the task is explicitly explanatory.
+
+When the finding is already established and the purpose is stakeholder communication, route to `explanatory-data-visualization`.
 
 For typography and whitespace, read [layout and typography](references/layout-typography.md).
 
@@ -145,9 +150,9 @@ For non-trivial Matplotlib:
 
 Read [Matplotlib patterns](references/matplotlib-patterns.md).
 
-## 9. Mandatory render → inspect → revise
+## 9. Render → inspect → revise produced figures
 
-A non-trivial figure is not finished from code inspection.
+A non-trivial produced figure is not finished from code inspection.
 
 1. Render.
 2. Inspect at intended display size.
@@ -160,14 +165,18 @@ Read [visual QA](references/visual-qa.md).
 
 If rendered-image inspection is unavailable, say that final visual QA is incomplete instead of claiming the chart is polished.
 
+For a design recommendation without figure production, provide the intended-size QA plan rather than claiming that render QA occurred.
+
 ## 10. Output contract
 
-When asked to make/improve a figure:
+When asked to make or improve a figure:
 1. preserve data/analysis semantics;
 2. produce runnable code;
 3. render when the environment permits;
 4. inspect and revise;
 5. summarize what can be read from the figure and any material caveat;
 6. recommend a table or numeric summary instead when a chart would add no useful comparison.
+
+When asked only for a design recommendation, specify the chart semantics and QA plan; produce code or a render only if implementation is requested.
 
 Read [analytical patterns](examples/patterns.md) for common analytical patterns.

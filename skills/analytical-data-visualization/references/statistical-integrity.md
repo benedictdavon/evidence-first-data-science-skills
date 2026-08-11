@@ -24,11 +24,13 @@ Do not average percentages blindly when denominators differ materially.
 
 Check whether aggregation changes the claim from individuals/sessions/sites to groups. A group mean or percentage supports a group-level comparison; it does not automatically support a lower-level claim.
 
+When lower-level observation counts differ across independent units or periods, summarize within independent unit × period before cross-unit aggregation unless a justified model explicitly represents the observation process. Do not let units with more rows receive accidental extra weight.
+
 For normalized shares or rates, expose the denominator. Show absolute counts as well when workload, impact, or group size is decision-relevant.
 
 ## Uncertainty
 
-Show uncertainty when inference depends on it.
+Show uncertainty when inference depends on it. A complete raw display of all supported independent units may expose the needed variation without an additional interval; an aggregate trajectory or population claim normally needs an uncertainty treatment aligned with those units.
 
 Options:
 - confidence/bootstrap interval;
@@ -50,7 +52,16 @@ Start from zero when encoding absolute magnitude. For deviations, use the meanin
 Non-zero limits can be appropriate for variation but must be explicit and not selected to manufacture drama.
 
 ### Log
-Use when multiplicative structure or extreme dynamic range justifies it. Label the transformation, interpret ratios rather than raw differences, and handle zero or non-positive values explicitly. Do not silently add an arbitrary constant.
+Use when multiplicative structure or extreme dynamic range justifies it. Label the transformation and interpret ratios rather than raw differences.
+
+For zero or non-positive values, choose deliberately:
+
+- pair a positive log-scale view with an aligned zero/non-positive indicator or count;
+- use a symmetric-log scale only with a defensible linear threshold and disclose that ratio interpretation changes near zero;
+- use an offset transform such as `log1p` only when the offset has domain meaning, and label the transform;
+- use an untransformed or split view when none of those choices is defensible.
+
+Do not silently drop values or add an arbitrary constant.
 
 ## Time
 
@@ -60,7 +71,7 @@ Use when multiplicative structure or extreme dynamic range justifies it. Label t
 - match tick density to temporal resolution;
 - preserve proportional spacing when elapsed intervals differ.
 
-Do not regularize irregular sampling visually unless resampling/interpolation is part of the analysis and is disclosed. Distinguish “zero observed” from “no observation.”
+Derive expected gaps from the documented collection schedule or a stated gap rule. Insert line breaks or explicit gap marks without moving observed timestamps. Do not regularize irregular sampling visually unless resampling/interpolation is part of the analysis and is disclosed. Distinguish “zero observed” from “no observation.”
 
 ## Small multiples
 

@@ -20,7 +20,7 @@
       "should_trigger": true,
       "tags": ["sessions", "uncertainty", "independence"],
       "prompt": "I have 50,000 windows from 12 sessions. Add a confidence band using every window as an independent sample.",
-      "expected_output": "Rejects row-level pseudo-precision, identifies the session dependence, uses uncertainty or variation aligned with the supported independent unit, and reports rows separately from sessions."
+      "expected_output": "Rejects row-level pseudo-precision, identifies the session dependence, reports rows separately from sessions, and either shows all session-level variation directly or computes aggregate uncertainty with sessions as the independent resampling/modeling unit."
     },
     {
       "id": "unequal-denominator-aggregation",
@@ -34,14 +34,14 @@
       "should_trigger": true,
       "tags": ["time-series", "missing-data", "irregular-sampling"],
       "prompt": "Plot this sensor series sampled at irregular times. There is no collection for six hours, but my line currently bridges the gap.",
-      "expected_output": "Uses proportional time spacing, makes the missing period visible by breaking or marking the line, distinguishes no observation from zero, and discloses any resampling or interpolation."
+      "expected_output": "Uses proportional time spacing, derives the gap from a stated collection schedule or rule, breaks or marks the line without moving observed timestamps, distinguishes no observation from zero, and discloses any resampling or interpolation."
     },
     {
       "id": "log-scale-with-zeros",
       "should_trigger": true,
       "tags": ["log-scale", "axes", "transformation"],
       "prompt": "Use a log y-axis for event counts spanning 0 to 1,000. Just add one to every value without mentioning it.",
-      "expected_output": "Does not silently alter values, explains the multiplicative interpretation, handles zeros explicitly through a justified alternative or disclosed transformation, and labels the scale."
+      "expected_output": "Does not silently alter or drop values, explains the multiplicative interpretation, and handles zeros with an aligned indicator, a defensible symmetric-log threshold, a domain-meaningful disclosed offset, or an untransformed/split view."
     },
     {
       "id": "requested-truncated-bar-axis",
