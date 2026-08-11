@@ -2,7 +2,7 @@
 
 Inspect at actual use size.
 
-## 5-second test
+## Quick attention check
 Can a reader identify:
 - what changed/differs;
 - which group matters;
@@ -34,6 +34,8 @@ Can a reader identify:
 - Labels readable at final size?
 - Contrast sufficient?
 - Thin marks visible?
+- Essential categories distinguishable without color alone?
+- Static export understandable without hover or narration?
 
 ## Caveat
 - Qualification visible enough to prevent false interpretation?

@@ -3,7 +3,7 @@
 ## Slide vs chart title
 
 For a slide:
-- slide title carries takeaway;
+- slide title carries a supported takeaway;
 - chart title is descriptive or omitted.
 
 For standalone communication:
@@ -11,7 +11,9 @@ For standalone communication:
 
 Do not duplicate both.
 
-## Takeaway title rules
+## Takeaway and action title rules
+
+State an action only when evidence plus the stated decision context supports that action. Otherwise state the supported comparison or change.
 
 - sentence case;
 - normally one line;
@@ -22,13 +24,13 @@ Do not duplicate both.
 - avoid sensational wording.
 
 Weak:
-`Every Japan setup recorded a lower raw CSI level than Davon's D40 setup`
+`This device is a disaster everywhere`
 
 Better slide title:
-`Japan deployments are 1–5 dB below the D40 CSI reference`
+`Device B's failure rate is twice the fleet average`
 
 Optional chart title:
-`Raw CSI level relative to D40`
+`Failure rate by device model`
 
 ## Subtitle
 
@@ -46,8 +48,8 @@ Do not paraphrase the title.
 Place text near the evidence.
 
 Useful:
-- `D42: 99.8% above threshold`;
-- `44% rejected by breathing, alone or with motion`;
+- `Device B: 6.2% failure rate`;
+- `North region: no improvement; n=18`;
 - event labels;
 - threshold labels.
 
@@ -55,3 +57,7 @@ Avoid:
 - repeating every axis-readable value;
 - long paragraphs in the plot;
 - annotation whose claim conflicts with visual emphasis.
+
+Place a caveat near the evidence it limits when a distant footnote would let the headline be misread.
+
+See the [research foundations](../../../RESEARCH_FOUNDATIONS.md#explanatory-text-emphasis-and-medium) for evidence and medium-specific limitations.
