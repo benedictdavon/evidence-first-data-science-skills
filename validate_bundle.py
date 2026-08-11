@@ -119,13 +119,58 @@ def validate_skill(name: str) -> None:
     payload = json.loads(eval_path.read_text(encoding="utf-8"))
     if payload.get("skill_name") != name:
         fail(f"{eval_path}: skill_name mismatch")
-    if not isinstance(payload.get("evals"), list) or len(payload["evals"]) < 3:
-        fail(f"{eval_path}: expected at least 3 eval cases")
+    cases = payload.get("evals")
+    if not isinstance(cases, list) or len(cases) < 16:
+        fail(f"{eval_path}: expected at least 16 eval cases")
 
-    # Ensure each eval has minimum portable fields.
-    for case in payload["evals"]:
-        if not case.get("id") or not case.get("prompt") or not case.get("expected_output"):
-            fail(f"{eval_path}: malformed eval case: {case}")
+    ids: set[str] = set()
+    prompts: set[str] = set()
+    trigger_values: set[bool] = set()
+    required_case_fields = {
+        "id",
+        "should_trigger",
+        "tags",
+        "prompt",
+        "expected_output",
+    }
+    for case in cases:
+        if not isinstance(case, dict) or set(case) != required_case_fields:
+            fail(f"{eval_path}: eval fields must be {sorted(required_case_fields)}")
+        case_id = case["id"]
+        if not isinstance(case_id, str) or not NAME_RE.fullmatch(case_id):
+            fail(f"{eval_path}: invalid eval id: {case_id!r}")
+        if case_id in ids:
+            fail(f"{eval_path}: duplicate eval id: {case_id}")
+        ids.add(case_id)
+
+        should_trigger = case["should_trigger"]
+        if not isinstance(should_trigger, bool):
+            fail(f"{eval_path}: should_trigger must be boolean for {case_id}")
+        trigger_values.add(should_trigger)
+
+        tags = case["tags"]
+        if (
+            not isinstance(tags, list)
+            or not tags
+            or any(not isinstance(tag, str) or not NAME_RE.fullmatch(tag) for tag in tags)
+            or len(tags) != len(set(tags))
+        ):
+            fail(f"{eval_path}: tags must be unique kebab-case strings for {case_id}")
+
+        prompt = case["prompt"]
+        expected = case["expected_output"]
+        if not isinstance(prompt, str) or not prompt.strip():
+            fail(f"{eval_path}: prompt must be non-empty for {case_id}")
+        if prompt in prompts:
+            fail(f"{eval_path}: duplicate prompt for {case_id}")
+        prompts.add(prompt)
+        if not isinstance(expected, str) or len(expected.strip()) < 20:
+            fail(f"{eval_path}: expected_output is too short for {case_id}")
+
+    if trigger_values != {True, False}:
+        fail(f"{eval_path}: include both triggering and non-triggering cases")
+    if sum(case["should_trigger"] is False for case in cases) < 3:
+        fail(f"{eval_path}: include at least 3 realistic non-triggering cases")
 
     openai_yaml = skill_dir / "agents" / "openai.yaml"
     if not openai_yaml.exists():

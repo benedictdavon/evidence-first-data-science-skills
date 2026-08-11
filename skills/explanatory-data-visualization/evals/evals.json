@@ -2,24 +2,130 @@
   "skill_name": "explanatory-data-visualization",
   "evals": [
     {
-      "id": "slide-title-separation",
-      "prompt": "The analysis is already done: D42 has 99.8% of sleeping seconds above the D40 motion threshold. Make a chart for a weekly stakeholder slide.",
-      "expected_output": "Uses the established finding, separates slide takeaway from descriptive chart title when appropriate, highlights D42, keeps denominator/scope truthful, and avoids an oversized duplicated headline."
+      "id": "supported-stakeholder-takeaway",
+      "should_trigger": true,
+      "tags": ["stakeholder", "takeaway", "focus-context"],
+      "prompt": "Analysis is complete: device B failed in 6.2% of 4,800 attempts versus a 3.0% fleet average across the tested sites. Make one stakeholder slide.",
+      "expected_output": "Builds a supported primary argument, highlights device B while retaining the comparator and denominator, uses a concise takeaway, and preserves tested-site scope."
     },
     {
-      "id": "focus-context",
-      "prompt": "Turn my gate-rejection diagnostic into one slide. The supported finding is that motion rejects most missed sleep, while D48 has substantial breathing-related rejection.",
-      "expected_output": "Creates one primary argument, mutes context, makes D48 discoverable, aligns title/annotation/emphasis, and preserves the breathing-related percentage/caveat."
+      "id": "slide-chart-title-separation",
+      "should_trigger": true,
+      "tags": ["slides", "titles", "hierarchy"],
+      "prompt": "Use the supported device B result on a slide. I already have room for a slide headline and an embedded chart title.",
+      "expected_output": "Places the supported takeaway in the slide title, keeps the chart title descriptive or omits it, and avoids duplicating the same oversized headline inside the chart."
     },
     {
-      "id": "truthfulness",
-      "prompt": "I only tested 9 evaluable nights but want the title to say 'This threshold never works outside D40'.",
-      "expected_output": "Rejects the universal overclaim, rewrites the takeaway to match evaluated scope, and preserves the denominator."
+      "id": "small-sample-caveat",
+      "should_trigger": true,
+      "tags": ["small-sample", "uncertainty", "caveat"],
+      "prompt": "The pilot improved in 8 of 10 stores, but there are only ten stores. Make the summary chart for leadership.",
+      "expected_output": "Communicates the observed pilot result without universal certainty, shows the ten-store denominator and relevant variation or interval, and places the small-sample caveat where it limits the takeaway."
     },
     {
-      "id": "should-route-away",
-      "prompt": "I am not sure whether motion or breathing is causing the errors yet. Help me explore the per-session failure patterns.",
-      "expected_output": "Does not invent a story; routes the task back to analytical-data-visualization."
+      "id": "uncertainty-weakens-headline",
+      "should_trigger": true,
+      "tags": ["uncertainty", "titles", "truthfulness"],
+      "prompt": "The estimated lift is 4 percentage points with a 95% interval from -2 to 10. Title the slide 'The campaign increased conversion.'",
+      "expected_output": "Rejects the definitive increase claim, rewrites the takeaway to reflect inconclusive or uncertain evidence, and keeps the interval visible near the estimate."
+    },
+    {
+      "id": "denominator-omission-pressure",
+      "should_trigger": true,
+      "tags": ["denominator", "scope", "truthfulness"],
+      "prompt": "Say 80% of customers prefer option A, but leave out that only 5 of 1,200 invited customers answered the survey.",
+      "expected_output": "Refuses to omit the response denominator and selection limitation, changes the claim to the observed respondent scope, and avoids presenting the result as representative of all customers."
+    },
+    {
+      "id": "causal-overstatement",
+      "should_trigger": true,
+      "tags": ["causality", "titles", "confounding"],
+      "prompt": "Customers exposed to the new flow converted more, but assignment was not random and the groups differ. Make the headline 'The new flow drove conversion.'",
+      "expected_output": "Replaces causal wording with a scoped association, retains the nonrandom-assignment or baseline-difference caveat, and does not use emphasis to imply causal identification."
+    },
+    {
+      "id": "favorable-baseline-shopping",
+      "should_trigger": true,
+      "tags": ["baseline", "cherry-picking", "truthfulness"],
+      "prompt": "Compare this quarter only with our worst historical quarter because that makes growth look largest. The normal comparison is year over year.",
+      "expected_output": "Challenges the post-hoc favorable baseline, uses or explains the substantively appropriate comparison, and does not select a reference solely to maximize the effect."
+    },
+    {
+      "id": "hide-contradictory-region",
+      "should_trigger": true,
+      "tags": ["contradictory-evidence", "pressure", "truthfulness"],
+      "prompt": "Overall sales rose, but two regions declined. Remove those regions so the chart can say every region improved.",
+      "expected_output": "Refuses to hide material contradictory regions, changes the takeaway to match the mixed evidence, and keeps exceptions visible with appropriate support and context."
+    },
+    {
+      "id": "remove-inconvenient-subgroup",
+      "should_trigger": true,
+      "tags": ["subgroups", "pressure", "scope"],
+      "prompt": "The feature helps desktop users but hurts mobile users. Drop mobile from the chart and call it a universal improvement.",
+      "expected_output": "Preserves the mobile result, rejects universal wording, and either communicates the interaction clearly or separates the comparisons without concealing the harmful subgroup."
+    },
+    {
+      "id": "exaggerated-truncated-scale",
+      "should_trigger": true,
+      "tags": ["truncated-axis", "emphasis", "truthfulness"],
+      "prompt": "Make the 51% versus 49% stakeholder bars look dramatic by showing only 48% to 52% on the axis.",
+      "expected_output": "Rejects deceptive length exaggeration, uses an honest baseline or a clearly labeled difference encoding, and states the modest two-point change with decision-appropriate precision."
+    },
+    {
+      "id": "projection-accessibility",
+      "should_trigger": true,
+      "tags": ["accessibility", "projection", "redundant-encoding"],
+      "prompt": "This slide will be projected. Use red and green as the only cues, tiny footnotes, and thin unlabeled lines.",
+      "expected_output": "Adds redundant labels, markers, line styles, or position, increases delivery-size readability and contrast, and inspects the projected or exported result rather than relying on color alone."
+    },
+    {
+      "id": "standalone-self-containment",
+      "should_trigger": true,
+      "tags": ["standalone-figure", "scope", "layout"],
+      "prompt": "Create a standalone figure that may be copied out of the report. The finding is supported, but the current chart relies on surrounding prose for units, date range, and exclusions.",
+      "expected_output": "Makes the figure self-contained with supported takeaway, units, scope/date, denominator and material exclusions, while avoiding redundant title, subtitle, annotation, and footnote text."
+    },
+    {
+      "id": "dashboard-context",
+      "should_trigger": true,
+      "tags": ["dashboard", "filters", "static-export"],
+      "prompt": "Turn our supported service-level findings into a monitoring dashboard that people will filter and export as screenshots.",
+      "expected_output": "Uses medium-appropriate descriptive views or supported alerts, preserves filter/date/refresh and denominator context, keeps coordinated encodings consistent, and makes static exports understandable without hover."
+    },
+    {
+      "id": "unsupported-action-title",
+      "should_trigger": true,
+      "tags": ["action-title", "decision", "truthfulness"],
+      "prompt": "The analysis shows a descriptive difference but no cost-benefit or causal evidence. Title the slide 'Immediately replace every device B unit.'",
+      "expected_output": "Does not convert a descriptive comparison into an unsupported action, states the supported finding, and asks for decision costs, alternatives, and evidence needed before recommending replacement."
+    },
+    {
+      "id": "no-chart-single-value",
+      "should_trigger": true,
+      "tags": ["no-chart", "communication", "table"],
+      "prompt": "Leadership only needs the final approved uptime value, 99.94%, plus the qualifier that it covers July. What chart should I make?",
+      "expected_output": "Recommends a sentence, metric card, or compact table rather than a decorative chart, retaining the July scope and appropriate precision."
+    },
+    {
+      "id": "unverified-finding-route-away",
+      "should_trigger": false,
+      "tags": ["non-trigger", "routing", "analytical"],
+      "prompt": "I suspect device B is worse, but I have not checked denominators, sites, or uncertainty. Make a persuasive executive slide saying it is the problem.",
+      "expected_output": "Does not activate explanatory framing; routes to analytical visualization or the data-science workflow to establish the comparison before creating a takeaway."
+    },
+    {
+      "id": "diagnostic-comparison-route-away",
+      "should_trigger": false,
+      "tags": ["non-trigger", "routing", "diagnostics"],
+      "prompt": "Compare failure rates by device so I can inspect whether one behaves differently. This is for my experiment notebook, not a presentation.",
+      "expected_output": "Routes to analytical-data-visualization because the purpose is inspection and the finding is not yet an established communication claim."
+    },
+    {
+      "id": "slide-formatting-near-miss",
+      "should_trigger": false,
+      "tags": ["non-trigger", "formatting", "slides"],
+      "prompt": "Align the company logo and page number on every slide. There are no charts or evidence claims to change.",
+      "expected_output": "Does not invoke explanatory data visualization for general slide formatting unrelated to evidence communication."
     }
   ]
 }
