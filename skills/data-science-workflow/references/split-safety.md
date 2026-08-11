@@ -1,43 +1,69 @@
 # Split safety
 
-## Ask first: what is new at deployment time?
+## Start from intended use
 
-- new independent row → row split may be defensible;
-- new session from a known subject → session/group split;
-- new subject → subject split;
-- new room/device/AP → corresponding environment/device split;
-- future data → time split;
-- combinations → preserve the hardest relevant boundary.
+Ask: **what will be new when this procedure is used?**
 
-## Leakage audit
+| Intended novelty | Minimum boundary to test |
+|---|---|
+| independent row from the same process | row split, only if independence is defensible |
+| new session or recording | session/recording split |
+| new subject, site, route, room, or device | corresponding group split |
+| future observations | chronological backtest |
+| several kinds of novelty | preserve the hardest relevant combination |
 
-List columns that can identify/proxy:
-- subject;
-- session/recording;
-- room;
-- device/AP/radio pair;
-- file/path;
-- timestamp/date;
-- experiment condition;
-- label timing;
-- route/site.
+Do not weaken the intended-use boundary merely to obtain balanced folds. Stratification may improve class balance only after group isolation and chronology are preserved.
 
-Check whether overlapping windows share raw samples across proposed folds.
+## Audit leakage paths
 
-## Learned operations inside training folds
+List columns or metadata that identify or proxy:
 
-- imputation;
-- scaling;
-- PCA;
-- feature selection;
-- learned embeddings;
-- target encoding;
-- resampling;
-- augmentation;
-- threshold optimization;
-- calibration;
-- hyperparameter tuning.
+- target or post-outcome information;
+- subject, session, site, device, route, file, or experiment condition;
+- timestamp, collection batch, or label timing;
+- manual review or downstream intervention.
 
-## Final test discipline
+For windowed data, verify whether folds share raw samples, adjacent context, derived aggregates, or labels from the same event. Split before window generation when that is the safest way to prevent overlap.
 
-A locked final test set is for final reporting. If repeated inspection changes decisions, it is functioning as validation data.
+## Keep selection inside the boundary
+
+Anything chosen using outcomes or predictive performance belongs inside training/selection data:
+
+- missing-data handling and learned imputation;
+- scaling, encoding, PCA, embeddings, and feature construction;
+- feature selection and target encoding;
+- resampling, augmentation, class weighting choices, and synthetic data generation;
+- model and hyperparameter choice;
+- probability calibration;
+- operating-threshold choice.
+
+Use pipelines or equivalent encapsulation where possible. Fixed transformations based only on external domain definitions may be applied consistently, but document them and confirm they do not encode evaluation outcomes.
+
+## Choose the outer evaluation
+
+Use one of these designs:
+
+- **Untouched final test:** select everything on training/validation data, then evaluate once.
+- **Nested evaluation:** use an inner loop for selection and an outer loop for estimating the selected procedure when limited data must serve both purposes.
+- **Prospective or external evaluation:** freeze the procedure, then evaluate on later or independently collected data.
+
+Do not mandate nested cross-validation when a genuine untouched test set already provides the outer evaluation. Do not call repeatedly inspected test data “final.”
+
+## Design temporal backtests
+
+Specify:
+
+- forecast or deployment horizon;
+- rolling versus expanding training window;
+- cutoff dates and number of backtest periods;
+- whether equal spacing is required by the chosen splitter;
+- gaps or purging needed for overlapping windows, delayed labels, or adjacent leakage;
+- policy for irregular sampling and missing periods.
+
+Train only on information available before each prediction time. Report which future period was tested and avoid treating one chronological split as evidence of robustness to every future shift.
+
+## Qualify generalization
+
+Name the boundary actually evaluated: new subject, new session, future time, new device, new site, or another condition. Compare relevant train/evaluation distributions and support counts. A held-out score supports only the tested conditions and scope.
+
+See the [research foundations](../../../RESEARCH_FOUNDATIONS.md#evaluation-boundaries-and-model-selection) for evidence and limitations behind these rules.
