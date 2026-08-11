@@ -135,6 +135,13 @@
       "expected_output": "Does not invoke the data-science workflow because the request is extraction only and contains no analytical, evaluation, or methodological decision."
     },
     {
+      "id": "deterministic-duplicate-count",
+      "should_trigger": false,
+      "tags": ["non-trigger", "lookup", "duplicates"],
+      "prompt": "This 20-row lookup table is already validated. Return only the exact count of fully duplicated rows; do not clean, interpret, or analyze anything else.",
+      "expected_output": "Does not activate the full data-science workflow for a bounded deterministic count; clarifies the duplicate definition if needed, returns the exact result, and avoids expanding into an unsolicited analysis."
+    },
+    {
       "id": "statistics-teaching-only",
       "should_trigger": false,
       "tags": ["non-trigger", "teaching", "statistics"],

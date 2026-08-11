@@ -10,9 +10,11 @@ Ask: **what will be new when this procedure is used?**
 | new session or recording | session/recording split |
 | new subject, site, route, room, or device | corresponding group split |
 | future observations | chronological backtest |
-| several kinds of novelty | preserve the hardest relevant combination |
+| several kinds of novelty | preserve the combination that represents intended use when support allows |
 
 Do not weaken the intended-use boundary merely to obtain balanced folds. Stratification may improve class balance only after group isolation and chronology are preserved.
+
+Check observation, independent-unit, and event support in every proposed fold. When the intended combination yields empty or highly unstable folds, report that limitation and choose among a simpler prespecified comparison, repeated defensible grouped splits, more data, or no stable performance claim. If the data cannot test a desired deployment boundary, test the closest defensible boundary and name the untested shift explicitly.
 
 ## Audit leakage paths
 

@@ -58,6 +58,7 @@ Document:
 - threshold and calibration procedure;
 - uncertainty and relevant group/time results;
 - final-test status and prior inspection;
-- limitations and untested shifts.
+- whether validation is internal, temporal/prospective, or external;
+- limitations, untested shifts, and the supported transportability claim.
 
 See the [research foundations](../../../RESEARCH_FOUNDATIONS.md#metrics-thresholds-and-calibration) for evidence and conditions behind these decisions.

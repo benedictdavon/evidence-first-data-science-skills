@@ -1,6 +1,6 @@
 ---
 name: data-science-workflow
-description: Use this skill when inspecting or analyzing a dataset, preparing features, designing predictive or threshold evaluation, comparing models, or deciding whether modeling is justified. Apply it to data quality, provenance, leakage, group/session/time-aware evaluation, uncertainty, robustness, and evidence-supported conclusions. Do not use it merely to restyle an established chart, extract data without analysis, or rewrite unrelated prose.
+description: Use this skill when inspecting or analyzing a dataset, preparing features, designing predictive or threshold evaluation, comparing models, or deciding whether modeling is justified. Apply it to data quality, provenance, leakage, group/session/time-aware evaluation, uncertainty, robustness, and evidence-supported conclusions. Do not use it merely to restyle an established chart, perform a narrow deterministic lookup/count with no interpretive decision, extract data without analysis, or rewrite unrelated prose.
 ---
 
 # Data Science Workflow
@@ -13,7 +13,7 @@ Do not treat this sequence as a requirement to finish every stage. Stop, simplif
 
 ## Non-negotiables
 
-- Preserve identifiable raw inputs or a stable read-only source. Record source, version or checksum when practical, acquisition context, and transformations; a variable named `df_raw` is not provenance.
+- Preserve input identity through unchanged raw inputs or a stable read-only source. Record source, version or checksum when practical, acquisition context, and transformations; a variable named `df_raw` is not provenance. Do not duplicate sensitive identifiers merely to establish lineage.
 - Define the unit of analysis, intended-use setting, and independent evaluation unit before reporting performance.
 - Keep every learned or outcome-selected operation inside the training/selection boundary, including imputation, feature selection, resampling, calibration, and threshold choice.
 - Treat subjects, sessions, sites, devices, time periods, and overlapping windows as dependent until independence is justified.
@@ -59,11 +59,13 @@ Read [data quality and provenance](references/data-quality-and-provenance.md) fo
 If model, rule, threshold, or generalization performance will be reported:
 
 1. ask what entity or period will be new at intended use;
-2. select the hardest relevant group, site, device, session, or time boundary;
+2. select the group, site, device, session, time, or combined boundary that represents intended use;
 3. check raw-sample overlap and label timing;
 4. reserve an outer evaluation or untouched final test before outcome-guided exploration;
 5. fit and select only within training/validation data;
 6. treat class stratification as subordinate to dependence and chronology.
+
+Check class/event support in every proposed fold. If a defensible boundary produces empty or unstable folds, simplify the comparison, repeat a justified grouped design, gather support, or decline a stable performance claim; do not weaken the intended-use boundary merely to make metrics computable.
 
 Use nested evaluation when the same limited data must support both selection and an estimate of the selected procedure. It is not required when a genuinely untouched final test provides that estimate.
 

@@ -13,6 +13,8 @@ Record enough information to reconstruct what entered the analysis:
 
 Keep raw inputs unchanged or use a stable read-only source. For streaming, remote, or very large data, preserve snapshot/query/version identity rather than requiring one in-memory copy.
 
+Preserve source identity without copying personal or protected identifiers into notebooks, logs, filenames, or derived artifacts. Follow the applicable access, minimization, retention, and disclosure requirements for sensitive data.
+
 ## Apply a fit-for-purpose quality gate
 
 Check what can change the requested conclusion:
