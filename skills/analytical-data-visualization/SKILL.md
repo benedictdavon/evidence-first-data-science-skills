@@ -1,6 +1,6 @@
 ---
 name: analytical-data-visualization
-description: Use this skill when creating or improving charts for EDA, experiments, engineering diagnostics, model evaluation, time series, sensing data, ablations, scientific/thesis/paper figures, or technical reports where the purpose is to inspect, compare, or verify evidence. Choose charts by analytical task, preserve statistical integrity, use restrained typography/color, handle small multiples deliberately, and require render-inspect-revise visual QA. Prefer descriptive titles over takeaway headlines.
+description: Use this skill when creating or improving charts whose purpose is to inspect, compare, diagnose, or verify evidence, including EDA, experiments, model evaluation, time series, repeated measures, scientific figures, and technical reports. Choose encodings by analytical task, preserve denominators, dependence, uncertainty, and missing periods, and inspect the rendered result. Do not force a takeaway headline or use this skill for a stakeholder chart whose supported message is already established.
 ---
 
 # Analytical Data Visualization
@@ -24,7 +24,7 @@ Chart task:
 Required precision:
 Uncertainty / sample size:
 Intended output: notebook | technical report | paper/thesis
-What should the eye notice first:
+Which comparison must be easiest to inspect:
 ```
 
 If chart choice is non-obvious, read [chart selection](references/chart-selection.md).
@@ -43,7 +43,7 @@ Priorities:
 - composition charts only when part-to-whole is actually the question.
 
 Avoid:
-- dual axes unless unavoidable and explicitly justified;
+- dual axes when a shared scale, indexing, aligned panels, or small multiples answer the question more clearly;
 - 3D;
 - rainbow palettes;
 - decorative gradients;
@@ -53,14 +53,18 @@ Avoid:
 
 Before styling, verify:
 - correct unit of analysis;
+- independent-unit and lower-level sample counts are distinguished;
 - no hidden aggregation changing the question;
+- paired/repeated observations remain identifiable when pairing matters;
 - uncertainty shown when material;
 - sample/group imbalance disclosed when material;
 - temporal gaps not silently connected;
 - common scales across panels when magnitude comparison is intended;
 - bars use a meaningful zero/reference;
 - non-zero line baselines are explicit;
-- smoothing/normalization/transforms are stated.
+- smoothing/normalization/transforms are stated and interpretable;
+- log scales handle zero and non-positive values explicitly;
+- normalized views do not conceal decision-relevant absolute counts.
 
 Read [statistical integrity](references/statistical-integrity.md) when aggregation, uncertainty, transformed scales, or small samples matter.
 
@@ -76,11 +80,11 @@ The data should normally be visually stronger than the title, grid, legend, or f
 ### Title policy
 
 Prefer short descriptive titles:
-- `Raw CSI level relative to D40`
-- `Sleep-epoch rejection by detection gate`
-- `Raw CSI statistics across sessions`
+- `Response time by service tier`
+- `Calibration by predicted-risk group`
+- `Daily volume and missing collection periods`
 
-Do not automatically convert the conclusion into a giant prose title. Put interpretation in adjacent text/caption unless the task is explicitly explanatory.
+Use a descriptive or question-oriented title by default. Do not force an unverified conclusion into a prose headline; put interpretation in adjacent text or a caption unless the task is explicitly explanatory.
 
 For typography and whitespace, read [layout and typography](references/layout-typography.md).
 
@@ -96,6 +100,7 @@ Default:
 - ordered magnitude: sequential scale;
 - meaningful midpoint: diverging scale;
 - never rely on color alone for an essential distinction.
+- verify contrast and redundant cues at final output size.
 
 Read [color and accessibility](references/color-accessibility.md).
 
@@ -162,6 +167,7 @@ When asked to make/improve a figure:
 2. produce runnable code;
 3. render when the environment permits;
 4. inspect and revise;
-5. summarize what the figure shows and any material caveat.
+5. summarize what can be read from the figure and any material caveat;
+6. recommend a table or numeric summary instead when a chart would add no useful comparison.
 
 Read [analytical patterns](examples/patterns.md) for common analytical patterns.

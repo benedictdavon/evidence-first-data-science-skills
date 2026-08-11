@@ -59,8 +59,8 @@ fig, axes = plt.subplots(
     constrained_layout=True,
 )
 
-fig.supxlabel("Round start, Taiwan time (UTC+8)")
-fig.supylabel("Raw |CSI|")
+fig.supxlabel("Time")
+fig.supylabel("Measured value (unit)")
 ```
 
 Do not repeat identical axis-title text inside every panel.

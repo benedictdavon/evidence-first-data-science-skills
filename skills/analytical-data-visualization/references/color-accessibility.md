@@ -32,7 +32,9 @@ Default:
 - do not rely on color alone for essential distinctions;
 - use direct labels, markers, line styles, patterns, or position as redundant cues;
 - ensure label contrast on filled marks;
-- test at final size.
+- test contrast and category distinctions at final rendered/exported size;
+- verify that grayscale or common color-vision differences do not erase an essential comparison;
+- provide a text summary or alternative when the figure is a final deliverable.
 
 ## Consistency
 
@@ -42,3 +44,5 @@ Across related figures:
 - do not use the same accent for unrelated meanings.
 
 Every extra hue adds decoding cost. Use only as many as the analytical task needs.
+
+See the [research foundations](../../../RESEARCH_FOUNDATIONS.md#accessibility-and-redundant-encoding) for the accessibility basis.

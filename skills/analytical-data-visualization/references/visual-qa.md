@@ -37,7 +37,11 @@ Inspect the actual render at intended size.
 ## Statistical reading
 - Correct comparable scales?
 - Missing periods visible?
-- Uncertainty/sample size shown when material?
+- Denominator and independent `n` visible when material?
+- Pairing/clustering preserved?
+- Uncertainty and statistical annotations defined?
+- Normalized values supported by absolute context when needed?
+- Log or other transforms interpretable?
 - Axis choice non-deceptive?
 
 ## Redundancy
