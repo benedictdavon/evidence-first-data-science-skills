@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -142,42 +141,6 @@ def validate_vizkit() -> None:
         sys.path.pop(0)
 
 
-def validate_installer() -> None:
-    script = ROOT / "install_skills.py"
-    with tempfile.TemporaryDirectory() as td:
-        # Test each project host mapping without modifying user home.
-        for host in ("agents", "codex", "copilot", "claude", "all"):
-            target = Path(td) / host
-            target.mkdir()
-            proc = subprocess.run(
-                [
-                    sys.executable,
-                    str(script),
-                    "--scope", "project",
-                    "--host", host,
-                    "--target", str(target),
-                ],
-                cwd=ROOT,
-                capture_output=True,
-                text=True,
-            )
-            if proc.returncode != 0:
-                fail(f"Installer failed for host={host}: {proc.stderr}")
-
-            expected_roots = [target / ".agents" / "skills"]
-            if host == "claude":
-                expected_roots = [target / ".claude" / "skills"]
-            elif host == "all":
-                expected_roots.append(target / ".claude" / "skills")
-
-            for dest_root in expected_roots:
-                for skill_name in SKILLS:
-                    if not (dest_root / skill_name / "SKILL.md").exists():
-                        fail(
-                            f"Installer did not create {dest_root / skill_name / 'SKILL.md'}"
-                        )
-
-
 def validate_repository_hygiene() -> None:
     forbidden = [
         path.relative_to(ROOT)
@@ -194,8 +157,6 @@ def main() -> int:
         print(f"OK skill: {name}")
     validate_vizkit()
     print("OK: vizkit")
-    validate_installer()
-    print("OK: installer")
     validate_repository_hygiene()
     print("OK: repository hygiene")
     print("Portable Agent Skills bundle validation passed.")

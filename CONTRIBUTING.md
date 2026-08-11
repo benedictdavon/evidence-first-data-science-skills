@@ -11,7 +11,7 @@ In scope:
 - chart-selection and visual-QA guidance;
 - accessibility and statistical-integrity fixes;
 - realistic eval cases;
-- fixes to validation, installation, or `vizkit`.
+- fixes to validation, `skills` CLI compatibility, or `vizkit`.
 
 Out of scope:
 

@@ -86,7 +86,6 @@ evidence-first-data-science-skills/
 │   ├── analytical-data-visualization/
 │   └── explanatory-data-visualization/
 ├── vizkit/
-├── install_skills.py
 ├── validate_bundle.py
 └── README.md
 ```
@@ -95,13 +94,7 @@ Each skill contains a `SKILL.md` file and supporting references or eval fixtures
 
 ## Manual installation
 
-Copy a directory under `skills/` to the skill directory used by the target agent. A fallback installer is also included:
-
-```bash
-python3 install_skills.py --scope user --host all
-```
-
-Run `python3 install_skills.py --help` for project-scoped installation and skill selection.
+If the `skills` CLI is unavailable, copy the required directory under `skills/` to the skill directory used by the target agent.
 
 ## Validation
 
@@ -111,7 +104,7 @@ Run the repository checks with:
 python3 validate_bundle.py
 ```
 
-The validator checks frontmatter, directory names, supporting-file links, eval fixtures, OpenAI metadata, fallback installation, and the optional Matplotlib styles. Continuous integration also checks that the `skills` CLI discovers all three skills.
+The validator checks frontmatter, directory names, supporting-file links, eval fixtures, OpenAI metadata, repository hygiene, and the optional Matplotlib styles. Continuous integration also checks that the `skills` CLI discovers all three skills.
 
 ## Optional Matplotlib helpers
 

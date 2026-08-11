@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed the custom installer in favor of the standard `skills` CLI and documented manual copying as the fallback.
+
 ## 1.0.0
 
 - Added three independently installable Agent Skills.
