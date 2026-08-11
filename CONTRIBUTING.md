@@ -25,7 +25,9 @@ Out of scope:
 
 Before opening a pull request:
 
-1. Run `python3 validate_bundle.py`.
+1. Install the validation dependency with `python3 -m pip install pyyaml`, then run `python3 validate_bundle.py`.
 2. Run `npx skills add . --list` and confirm that all three skills are discovered.
-3. Add or update eval cases when expected behavior changes.
-4. Update `CHANGELOG.md` for user-visible changes.
+3. Add or update positive, boundary, and negative eval cases when trigger or output behavior changes.
+4. Map consequential methodological or visualization rules to evidence in `RESEARCH_FOUNDATIONS.md`; state conditions and label repository policy explicitly.
+5. Keep references directly linked from `SKILL.md` and update every affected link when moving a file.
+6. Update `CHANGELOG.md` for user-visible changes.

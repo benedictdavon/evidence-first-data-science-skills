@@ -1,8 +1,10 @@
 # Portability
 
-## Canonical format
+Product locations and commands in this document were checked on 2026-08-11. Agent clients evolve, so prefer their current documentation or the installer over hard-coded paths in automation.
 
-Every skill follows the open Agent Skills structure:
+## Portable skill contract
+
+Every skill uses the open Agent Skills layout:
 
 ```text
 skills/
@@ -14,7 +16,7 @@ skills/
     └── evals/
 ```
 
-`SKILL.md` uses only the required standard frontmatter:
+The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description`. It also defines optional `license`, `compatibility`, and `metadata` fields plus experimental `allowed-tools`. This repository intentionally uses only the required fields so the behavioral contract remains small and portable:
 
 ```yaml
 ---
@@ -23,43 +25,45 @@ description: What the skill does and when it should trigger.
 ---
 ```
 
-The optional `agents/openai.yaml` files provide OpenAI UI metadata. They do not alter the portable workflow and can be ignored by other clients.
+This is a repository policy, not a claim that optional specification fields are invalid.
+
+## Optional host metadata
+
+`agents/openai.yaml` provides OpenAI interface metadata such as a display name and starter prompt. It does not replace or modify the portable `SKILL.md` instructions. Other clients can ignore it.
+
+Keep required behavior in `SKILL.md` or its directly linked references. Do not make the workflow depend on host-specific metadata, implicit global instructions, or `vizkit`.
 
 ## Recommended installation
 
-Use the open `skills` CLI so the same source can be installed to supported agents without maintaining duplicate vendor-specific trees:
+Use the open [`skills` CLI](https://github.com/vercel-labs/skills) to discover and install selected skills for supported agents:
 
 ```bash
 npx skills add benedictdavon/evidence-first-data-science-skills
 ```
 
-The CLI discovers `SKILL.md` files under the repository's `skills/` directory and installs selected skills into each target agent's expected location.
+Check the CLI's current supported-agent list before scripting a destination path.
 
-## Common discovery locations
+## Verified discovery locations
 
-| Agent | Project | Personal/global |
-|---|---|---|
-| Codex | `.agents/skills/` | `~/.codex/skills/` |
-| GitHub Copilot | `.agents/skills/` | `~/.copilot/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Cursor | `.agents/skills/` | `~/.cursor/skills/` |
-| Gemini CLI | `.agents/skills/` | `~/.gemini/skills/` |
+The following locations come from current official product documentation:
 
-Locations may change as clients evolve. Prefer the installer over hard-coding paths in automation.
+| Agent | Project scope | User scope | Source |
+|---|---|---|---|
+| Codex | `.agents/skills/` in the working directory or repository ancestry | `$HOME/.agents/skills/` | [OpenAI](https://developers.openai.com/codex/build-skills) |
+| GitHub Copilot | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` | [GitHub](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Claude Code | `.claude/skills/<skill-name>/SKILL.md` | `~/.claude/skills/<skill-name>/SKILL.md` | [Anthropic](https://code.claude.com/docs/en/skills) |
 
-## Repository-level instructions
+For other clients, including Cursor and Gemini CLI, use the current client documentation or let the `skills` CLI choose the destination. This repository does not freeze unverified paths into its compatibility contract.
 
-The three skills are task-specific and should load only when relevant. Placing the full workflows in always-on repository instructions would load them for unrelated work and bypass progressive disclosure.
+## Repository instructions versus skills
 
-Use:
-
-- repository instructions for short rules that apply to nearly every task;
-- Agent Skills for these detailed data-science and visualization workflows.
+Repository instructions should contain short rules that apply to nearly every task. These skills contain task-specific workflows and should load only when their descriptions match the request. Keeping them as skills preserves progressive disclosure and lets users install each workflow independently.
 
 ## Compatibility policy
 
-- Keep required behavior in portable `SKILL.md` files.
-- Keep host-specific UI metadata optional and isolated under `agents/`.
-- Avoid host-specific invocation controls in portable frontmatter.
+- Keep required behavior in portable `SKILL.md` files and directly linked references.
+- Keep host-specific metadata optional and isolated under `agents/`.
+- Add optional specification frontmatter only for a concrete compatibility need.
 - Do not require `vizkit`; treat it as an optional implementation aid.
-- Validate every skill independently so users can install only the skill they need.
+- Validate each skill independently and test both positive and negative trigger behavior.
+- Re-check dated product paths before changing installation automation.
