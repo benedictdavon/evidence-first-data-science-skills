@@ -1,16 +1,16 @@
 # Evidence-First Data Science Skills
 
-This repository contains three Agent Skills for evidence-first data analysis and visualization. The skills separate methodological work from chart design and presentation, so exploratory findings are not presented as conclusions before they have been tested.
+This repository contains three installable Agent Skills for evidence-first data analysis and visualization. I authored the operational guidance, bundle validator, and optional Matplotlib helpers; the repository does not contain a model, dataset, benchmark, or empirical claim that an agent will produce statistically valid conclusions automatically.
 
 The skills follow the open [Agent Skills specification](https://agentskills.io/specification) and can be installed independently.
 
-## Skills
+## Choose a skill
 
 | Skill | Scope |
 |---|---|
-| [`data-science-workflow`](skills/data-science-workflow/) | Dataset inspection, exploratory analysis, leakage-safe evaluation, feature work, experiments, threshold evaluation, and modeling |
-| [`analytical-data-visualization`](skills/analytical-data-visualization/) | Charts for exploration, diagnostics, experiments, model evaluation, time series, sensing data, and technical or scientific reports |
-| [`explanatory-data-visualization`](skills/explanatory-data-visualization/) | Charts for presentations, stakeholder updates, one-pagers, and reports after the underlying finding has been established |
+| [`data-science-workflow`](skills/data-science-workflow/) | Dataset inspection, provenance, leakage-safe evaluation, feature work, experiments, threshold evaluation, and modeling. **Use case:** a repeated-measures dataset needs a defensible split and uncertainty plan. |
+| [`analytical-data-visualization`](skills/analytical-data-visualization/) | Charts for exploration, diagnostics, experiments, model evaluation, time series, sensing data, and technical reports. **Use case:** a sensor series has irregular gaps and the current line chart hides them. |
+| [`explanatory-data-visualization`](skills/explanatory-data-visualization/) | Charts for presentations, stakeholder updates, one-pagers, and reports after a finding is established. **Use case:** a supported comparison needs a self-contained stakeholder slide with scope and denominators. |
 
 ## Workflow
 
@@ -97,16 +97,22 @@ Each skill contains a `SKILL.md` file and supporting references or eval fixtures
 
 If the `skills` CLI is unavailable, copy the required directory under `skills/` to the skill directory used by the target agent.
 
-## Validation
+## Validation and evidence boundaries
 
-Run the repository checks with:
+Run the full local bundle check in an isolated environment with:
 
 ```bash
-python3 -m pip install pyyaml
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install pyyaml matplotlib
 python3 validate_bundle.py
 ```
 
-The validator parses all YAML, checks frontmatter, directory names, repository-relative Markdown links, eval structure and coverage, OpenAI metadata, and repository hygiene. If Matplotlib is installed, it also exercises the optional styles and helpers; otherwise that check is skipped. Continuous integration installs Matplotlib and checks that the `skills` CLI discovers all three skills.
+The validator performs **static/package checks**: YAML parsing, skill frontmatter and names, repository-relative Markdown links, eval-fixture schema and trigger coverage, OpenAI metadata, the optional `vizkit` runtime smoke check, and repository hygiene. A pass means the checked files are structurally consistent; it is not a model-quality or statistical-validity result.
+
+The JSON files under each `skills/*/evals/` directory are **behavioral evaluation fixtures**. They describe prompts, expected reasoning, and positive/negative routing cases for an external harness. This repository does not ship an executed harness or a pass rate, so fixture presence must not be presented as evidence that an agent behaved correctly. See [validation scope](docs/validation-scope.md).
+
+If Matplotlib is not installed, the validator skips the optional `vizkit` runtime check. A PyYAML-only environment is enough for the static checks, but the command above is the reproducibility path for the full local validation. Continuous integration installs both dependencies and checks that the `skills` CLI discovers all three skills. The [Validate skills workflow](.github/workflows/validate.yml) is configured for the repository; the linked [historical successful run](https://github.com/benedictdavon/evidence-first-data-science-skills/actions/runs/31464417397) is not a result of the current unpushed changes.
 
 ## Optional Matplotlib helpers
 

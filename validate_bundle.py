@@ -1,4 +1,8 @@
-"""Validate the repository's portable Agent Skills policy and support files."""
+"""Validate the repository's portable Agent Skills package and support files.
+
+This is a static/package validator. It does not execute the behavioral eval
+prompts or establish that an agent's analysis is statistically valid.
+"""
 
 from __future__ import annotations
 
@@ -80,7 +84,7 @@ def validate_yaml_files() -> None:
             fail(f"{yaml_path}: malformed YAML: {exc}")
 
 
-def validate_skill(name: str) -> None:
+def validate_skill(name: str) -> int:
     skill_dir = SKILLS_ROOT / name
     entry = skill_dir / "SKILL.md"
     if not entry.exists():
@@ -190,6 +194,8 @@ def validate_skill(name: str) -> None:
     if f"${name}" not in interface["default_prompt"]:
         fail(f"{openai_yaml}: default_prompt must mention ${name}")
 
+    return len(cases)
+
 
 def validate_vizkit() -> None:
     if importlib.util.find_spec("matplotlib") is None:
@@ -252,8 +258,8 @@ def main() -> int:
     validate_yaml_files()
     print("OK: YAML")
     for name in SKILLS:
-        validate_skill(name)
-        print(f"OK skill: {name}")
+        eval_count = validate_skill(name)
+        print(f"OK skill: {name}; eval fixtures: {eval_count} (static schema/coverage only)")
     validate_markdown_links()
     print("OK: Markdown links")
     validate_vizkit()
