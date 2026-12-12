@@ -155,7 +155,7 @@ Read [Matplotlib patterns](references/matplotlib-patterns.md).
 A non-trivial produced figure is not finished from code inspection.
 
 1. Render.
-2. Inspect at intended display size.
+2. Inspect at intended display size by opening the rendered image file itself (for example, read the PNG with your file or image viewer). A successful `savefig` or clean code run is not inspection.
 3. Diagnose typography, clipping, overlap, whitespace, alignment, density, color hierarchy, and readability.
 4. Revise code.
 5. Render again.
@@ -173,7 +173,7 @@ When asked to make or improve a figure:
 1. preserve data/analysis semantics;
 2. produce runnable code;
 3. render when the environment permits;
-4. inspect and revise;
+4. inspect and revise, then tell the user in one or two lines what you checked in the render and what you changed (for example: "Opened figures/x.png at saved size: gap shaded, labels unclipped, legend clear of data"); if you could not view the image, say that visual QA is incomplete;
 5. summarize what can be read from the figure and any material caveat;
 6. recommend a table or numeric summary instead when a chart would add no useful comparison.
 
