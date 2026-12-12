@@ -61,6 +61,7 @@ Before styling, verify:
 - paired/repeated observations remain identifiable when pairing matters;
 - uncertainty shown for aggregate or population claims when it affects interpretation; a complete raw display may instead expose the relevant variation directly;
 - sample/group imbalance disclosed when material;
+- colour, ordering or labels that classify groups (above/below a reference, "problem" vs "fine") follow the interval or a stated test, not the point estimate; mark low-support groups as inconclusive rather than highlighting them;
 - temporal gaps not silently connected;
 - common scales across panels when magnitude comparison is intended;
 - bars use a meaningful zero/reference;
