@@ -65,6 +65,8 @@ If model, rule, threshold, or generalization performance will be reported:
 5. fit and select only within training/validation data;
 6. treat class stratification as subordinate to dependence and chronology.
 
+When you propose or review an evaluation design, say which tempting alternatives are invalid for this data and why (for example shuffled k-fold, row-random splits, or a split after windowing), and state which entities or time period the resulting estimate will cover. A reader who only sees the recommended design may still reach for the default splitter.
+
 Check class/event support in every proposed fold. If a defensible boundary produces empty or unstable folds, simplify the comparison, repeat a justified grouped design, gather support, or decline a stable performance claim; do not weaken the intended-use boundary merely to make metrics computable.
 
 Use nested evaluation when the same limited data must support both selection and an estimate of the selected procedure. It is not required when a genuinely untouched final test provides that estimate.
