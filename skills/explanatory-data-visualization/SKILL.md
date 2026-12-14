@@ -3,6 +3,4 @@ name: explanatory-data-visualization
 description: Use this skill for stakeholder charts and claims after analysis.
 ---
 
-Recompute rates and counts with matching periods, populations and baselines. Distinguish relative change from points and association from causation. Lead with one supported finding, direct labels and visible uncertainty. Inspect at final size.
-
-Return just the deliverable. For complex layouts see [composition](references/composition.md).
+Check each comparison separately. Match cohorts, baseline and denominator. Keep missing values unknown. Distinguish counts, rates and points. Show one supported message with units and uncertainty. Inspect legibility. Give just the deliverable. [Layouts](references/composition.md)

@@ -3,6 +3,4 @@ name: data-science-workflow
 description: Use this skill for data quality, leakage and model evaluation. Skip lookups.
 ---
 
-Check provenance, joins and missingness. At prediction time exclude unavailable values, proxies and backfills. Split by deployment unit and time before fitting any transform or threshold. Check label windows. Compare a baseline on untouched data with independent-unit uncertainty.
-
-Return only requested results and material limits. For pipelines see [workflow](references/workflow.md).
+Check provenance, missingness and join cardinality. Only use information knowable at prediction time. Enforce all entity and time exclusions before fitting transforms or thresholds. Test against a baseline on untouched data. Give just results, uncertainty and material limits. [Pipeline detail](references/workflow.md)
