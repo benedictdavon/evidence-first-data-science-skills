@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shorten the three entry points. Keep checks for pairing, provenance, time of availability and defensible messaging in the main path. Move extended methods into task-specific references.
+
 - Removed the custom installer in favor of the standard `skills` CLI and documented manual copying as the fallback.
 - Reworked the data-science workflow around provenance, evaluation boundaries, decision-relevant metrics, uncertainty, and robustness checks.
 - Qualified context-dependent guidance for nested resampling, imbalanced metrics, sample size, outliers, chart axes, and explanatory titles.
