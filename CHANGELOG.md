@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-22
+
+- Added one rule to `data-science-workflow`: calculate every reported number with code and write it from that code. This makes figures traceable and repeatable. In a small local test it changed how figures were produced but did not improve accuracy.
+
 ## 1.3.0 — 2026-12-15
 
 - Shortened the three entry points and moved extended methods into task-specific references. Kept checks for pairing, provenance, time of availability and defensible claims in the main instructions.

@@ -135,6 +135,13 @@
       "expected_output": "Does not invoke the data-science workflow because the request is extraction only and contains no analytical, evaluation, or methodological decision."
     },
     {
+      "id": "reported-numbers-from-code",
+      "should_trigger": true,
+      "tags": ["reproducibility", "reporting", "units"],
+      "prompt": "From these three monthly billing exports, prepare the churn and revenue figures for our model evaluation report. The amounts come from different systems.",
+      "expected_output": "Calculates each reported figure with code that reads the source files and writes the output from that code instead of typing results. Checks units, currency and scale in each source first, because calculated figures can still rest on a misread input."
+    },
+    {
       "id": "deterministic-duplicate-count",
       "should_trigger": false,
       "tags": ["non-trigger", "lookup", "duplicates"],
